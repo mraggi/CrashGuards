@@ -56,7 +56,7 @@ Fix g_fixes[] = {
   {"NavmeshGuard", "NavmeshGuard.dll", true, LoadAndInstall<NavmeshGuard::LoadConfig, NavmeshGuard::Install>, NavmeshGuard::LogSummary},
   {"SkinPartsGuard", "SkinPartsGuard.dll", true, LoadAndInstall<SkinPartsGuard::LoadConfig, SkinPartsGuard::Install>, SkinPartsGuard::LogSummary},
   {"TranslationGuard", "TranslationGuard.dll", true, Translate, nullptr},
-  {"BufferGuard", "BufferGuard.dll", false, LoadAndInstall<BufferGuard::LoadConfig, BufferGuard::Install>, BufferGuard::LogSummary},
+  {"BufferGuard", "BufferGuard.dll", true, LoadAndInstall<BufferGuard::LoadConfig, BufferGuard::Install>, BufferGuard::LogSummary},
 };
 
 // The same fix by itself is also there: that one keeps the place. Two would each find the other's jump and refuse, so this only decides which, and says it.

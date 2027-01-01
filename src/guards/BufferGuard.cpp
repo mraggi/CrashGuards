@@ -316,6 +316,7 @@ void* BuildBatch2Stub(std::uintptr_t a_healthy, std::uintptr_t a_fallback)
     std::memcpy(m + i, &counter, sizeof(counter));
     i += sizeof(counter);
     emit({0xF0, 0x48, 0xFF, 0x00});                             // lock inc [rax]
+    // Null is the game's own normal way in here (its `test rdx,rdx / jne`), so it is not counted.
     const std::size_t fallbackJmp = i; emit({0xFF, 0x25, 0, 0, 0, 0});
 
     const std::size_t healthySlot = i;
@@ -327,7 +328,7 @@ void* BuildBatch2Stub(std::uintptr_t a_healthy, std::uintptr_t a_fallback)
         const auto rel = static_cast<std::int32_t>(a_target - (a_at + 6));
         std::memcpy(m + a_at + 2, &rel, sizeof(rel));
     };
-    patchRel32(j1, fallback);
+    patchRel32(j1, fallbackJmp);
     patchRel32(j2, fallback);
     patchRel32(j3, fallback);
     patchRel32(healthyJmp, healthySlot);

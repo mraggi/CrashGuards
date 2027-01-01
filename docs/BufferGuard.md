@@ -1,6 +1,6 @@
 # BufferGuard
 
-**This fix is off** until you turn it on in `CrashGuards.ini`. It treats the symptom, and the cause is not known.
+This fix treats the symptom. The cause is not known.
 
 **When it happens.** The game closes while it draws shadows. It was found near Dunwich Borers, in one heavily modded game.
 
@@ -14,7 +14,9 @@ Who writes that number is not known. Days of turning mods on and off didn't find
 
 ## What the fix does
 
-An address that can't be one is treated like 0, which the game already handles: it is too small, odd, or outside the memory a program can have. The object isn't drawn, or its memory isn't given back.
+An address that can't be one is treated like 0, which the game already handles: it is too small, odd, or outside the memory a program can have. The object isn't drawn.
+
+When the game gives buffers back, the fix catches the crash itself. Some graphics memory may then not be given back.
 
 ## How it was tested
 

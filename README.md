@@ -14,11 +14,13 @@ It has no ESP, writes nothing into your save and changes no files of the game. I
 | [BurrowSearchGuard](docs/BurrowSearchGuard.md) | a freeze in fights with enemies that dig |
 | [FaceLoadGuard](docs/FaceLoadGuard.md) | a loading screen that never ends |
 | [TranslationGuard](docs/TranslationGuard.md) | `$SOMETHING` instead of a mod's text |
-| [BufferGuard](docs/BufferGuard.md) (off) | a crash while the game draws shadows |
+| [BufferGuard](docs/BufferGuard.md) | a crash while the game draws shadows |
 
 Each page says when it happens, what to look for in your crash log, why, what the fix does, and how it was tested.
 
 Every fix has its own switch in `CrashGuards.ini`. Before it changes anything, it compares the game's code with what it expects. If another plugin was there first, that fix stays off and the others go on. The log is `Documents\My Games\Fallout4\F4SE\CrashGuards.log`.
+
+I recommend using [Addictol](https://www.nexusmods.com/fallout4/mods/84214) as well: it fixes many other problems of the game, and the two work together. CrashGuards doesn't need it.
 
 All testing was done on one computer, with Linux and Proton.
 

@@ -6,17 +6,14 @@
 #include "guards/BurrowSearchGuard.hpp"
 #include "guards/CellAttachGuard.hpp"
 #include "guards/FaceLoadGuard.h"
-#include "guards/MenuMovieGuard.hpp"
 #include "guards/NavmeshGuard.hpp"
-#include "guards/SUPArrayGuard.hpp"
 #include "guards/SkinPartsGuard.hpp"
 #include "guards/TranslationGuard.h"
-#include "guards/UtilityShaderGuard.hpp"
 
 #include <Windows.h>
 #undef ERROR // wingdi.h: ERROR is 0, which would turn REX::ERROR(...) into REX::0(...)
 
-// Ten fixes in one plugin, each on its own: its own switch, its own check of the game's code, its own lines in the log.
+// Seven fixes in one plugin, each on its own: its own switch, its own check of the game's code, its own lines in the log.
 // Each fix has its own file in guards/.
 namespace
 {
@@ -58,11 +55,8 @@ Fix g_fixes[] = {
   {"BurrowSearchGuard", "BurrowSearchGuard.dll", true, LoadAndInstall<BurrowSearchGuard::LoadConfig, BurrowSearchGuard::Install>, BurrowSearchGuard::LogSummary, "CoverSearchGuard.dll"},
   {"NavmeshGuard", "NavmeshGuard.dll", true, LoadAndInstall<NavmeshGuard::LoadConfig, NavmeshGuard::Install>, NavmeshGuard::LogSummary},
   {"SkinPartsGuard", "SkinPartsGuard.dll", true, LoadAndInstall<SkinPartsGuard::LoadConfig, SkinPartsGuard::Install>, SkinPartsGuard::LogSummary},
-  {"UtilityShaderGuard", "UtilityShaderGuard.dll", true, LoadAndInstall<UtilityShaderGuard::LoadConfig, UtilityShaderGuard::Install>, UtilityShaderGuard::LogSummary},
-  {"SUPArrayGuard", "SUPArrayGuard.dll", true, LoadAndInstall<SUPArrayGuard::LoadConfig, SUPArrayGuard::Install>, SUPArrayGuard::LogSummary},
   {"TranslationGuard", "TranslationGuard.dll", true, Translate, nullptr},
   {"BufferGuard", "BufferGuard.dll", false, LoadAndInstall<BufferGuard::LoadConfig, BufferGuard::Install>, BufferGuard::LogSummary},
-  {"MenuMovieGuard", "MenuMovieGuard.dll", false, LoadAndInstall<MenuMovieGuard::LoadConfig, MenuMovieGuard::Install>, MenuMovieGuard::LogSummary},
 };
 
 // The same fix by itself is also there: that one keeps the place. Two would each find the other's jump and refuse, so this only decides which, and says it.
@@ -110,7 +104,7 @@ void MessageCallback(F4SE::MessagingInterface::Message* a_msg)
 }
 } // namespace
 
-// Only the version all ten were checked on. On another, F4SE does not load it.
+// Only the version all seven were checked on. On another, F4SE does not load it.
 F4SE_PLUGIN_VERSION = []() noexcept {
     F4SE::PluginVersionData v {};
     v.PluginVersion({1, 0, 0, 0});
@@ -126,9 +120,9 @@ F4SE_PLUGIN_VERSION = []() noexcept {
 
 extern "C" DLLEXPORT bool F4SEPlugin_Load(const F4SE::LoadInterface* a_f4se)
 {
-    // The guards' own budgets added up: 1024 + 256 + 1024 + 512 + 1536 + 512 + 256 + 256.
+    // The guards' own budgets added up: 1024 + 256 + 1024 + 1536 + 512.
     F4SE::Init(a_f4se, {.log = true, .logName = "CrashGuards", .trampoline = true, .trampolineSize = 8192});
-    REX::INFO("CrashGuards 1.0.0: ten fixes, each with its own switch in CrashGuards.ini.");
+    REX::INFO("CrashGuards 1.0.0: seven fixes, each with its own switch in CrashGuards.ini.");
 
     auto* messaging = F4SE::GetMessagingInterface();
     if (!messaging || !messaging->RegisterListener(MessageCallback))

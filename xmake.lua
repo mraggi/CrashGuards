@@ -57,7 +57,7 @@ target("CrashGuards")
 	add_rules("crashguards.plugin", {
 		name = "CrashGuards",
 		author = "mraggi",
-		description = "F4SE plugin: ten independent fixes for crashes and hangs of Fallout 4"
+		description = "F4SE plugin: seven independent fixes for crashes and hangs of Fallout 4"
 	})
 
 	add_defines("NOMINMAX")
@@ -66,7 +66,7 @@ target("CrashGuards")
 	add_shflags("/CETCOMPAT:NO")
 	add_ldflags("/CETCOMPAT:NO")
 
-	-- NavmeshGuard, BufferGuard and UtilityShaderGuard catch access violations with __try/__except: the reasons are in their own xmake.lua.
+	-- NavmeshGuard and BufferGuard catch access violations with __try/__except: the reasons are in their own xmake.lua.
 	add_cxxflags("/EHa", { force = true })
 
 	add_includedirs("src")

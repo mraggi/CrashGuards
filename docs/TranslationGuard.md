@@ -2,6 +2,8 @@
 
 **When it happens.** Mods show `$SOMETHING` instead of their text, for example in MCM.
 
+`LOOKUP FAILED!` is something else, and this fix doesn't change it: there the game itself looks for a text of a plugin in its `STRINGS` files and doesn't find it.
+
 **In the crash log.** There is none, this is not a crash.
 
 ## Why
